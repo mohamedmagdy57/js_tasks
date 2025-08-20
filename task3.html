@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Form Validation</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 30px;
+      }
+      .error {
+        color: red;
+        font-size: 14px;
+      }
+      label {
+        display: block;
+        margin-top: 10px;
+      }
+      button {
+        margin-top: 15px;
+        padding: 8px 15px;
+        background-color: rgb(26, 175, 225);
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Registration Form</h2>
+    <form id="myForm">
+      <label>
+        Name:
+        <input type="text" id="username" name="username" />
+        <span class="error" id="usernameError"></span>
+      </label>
+
+      <label>
+        Email:
+        <input type="text" id="email" name="email" />
+        <span class="error" id="emailError"></span>
+      </label>
+
+      <label>
+        Password:
+        <input type="password" id="password" name="password" />
+        <span class="error" id="passwordError"></span>
+      </label>
+
+      <label>
+        Confirm Password:
+        <input type="password" id="confirmPassword" name="confirmPassword" />
+        <span class="error" id="confirmPasswordError"></span>
+      </label>
+
+      <label>Gender:</label>
+      <label><input type="radio" name="gender" value="male" /> Male</label>
+      <label><input type="radio" name="gender" value="female" /> Female</label>
+      <span class="error" id="genderError"></span>
+
+      <label>Courses (select at least 2):</label>
+      <label><input type="checkbox" name="course" value="HTML" /> HTML</label>
+      <label><input type="checkbox" name="course" value="CSS" /> CSS</label>
+      <label
+        ><input type="checkbox" name="course" value="JS" /> JavaScript</label
+      >
+      <label><input type="checkbox" name="course" value="PHP" /> PHP</label>
+      <span class="error" id="coursesError"></span>
+
+      <br />
+      <button type="submit">Submit</button>
+    </form>
+
+    
+  </body>
+
+  <script src="task3.js"></script>
+
+</html>

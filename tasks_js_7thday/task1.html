@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Note App</title>
+</head>
+<body>
+
+<script>
+    let noteCount = 0;
+    
+    let appDiv = document.createElement("div");
+    document.body.appendChild(appDiv);
+
+    let noteInput = document.createElement("input");
+    noteInput.type = "text";
+    noteInput.placeholder = "Type your note";
+    appDiv.appendChild(noteInput);
+
+    let createBtn = document.createElement("button");
+    createBtn.textContent = "Create";
+    createBtn.style.backgroundColor = "red";
+    createBtn.style.color = "white";
+    createBtn.style.marginLeft = "5px";
+    appDiv.appendChild(createBtn);
+
+    let notesList = document.createElement("div");
+    notesList.style.marginTop = "20px";
+    document.body.appendChild(notesList);
+
+    let savedNotes = JSON.parse(localStorage.getItem("notes")) || [];
+    savedNotes.forEach((note, index) => {
+        addNoteToUI(note, index + 1);
+    });
+    noteCount = savedNotes.length;
+
+    createBtn.onclick = function() {
+        let noteText = noteInput.value.trim();
+
+        if (noteText === "") {
+            alert("Please type something first!");
+            return;
+        }
+
+        noteCount++;
+        
+        savedNotes.push(noteText);
+        localStorage.setItem("notes", JSON.stringify(savedNotes));
+        
+        addNoteToUI(noteText, noteCount);
+
+        noteInput.value = "";
+    };
+
+    function addNoteToUI(noteText, number) {
+        let noteDiv = document.createElement("div");
+        noteDiv.style.border = "1px solid #ccc";
+        noteDiv.style.padding = "10px";
+        noteDiv.style.marginBottom = "10px";
+
+        let noteTitle = document.createElement("h3");
+        noteTitle.textContent = `Note ${number}`;
+        noteDiv.appendChild(noteTitle);
+
+        let noteContent = document.createElement("p");
+        noteContent.textContent = noteText;
+        noteDiv.appendChild(noteContent);
+
+        notesList.appendChild(noteDiv);
+    }
+</script>
+
+</body>
+</html>

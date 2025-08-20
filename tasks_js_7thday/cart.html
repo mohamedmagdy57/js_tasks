@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Cart</title>
+    <style>
+      body {
+        font-family: Arial sans-serif;
+        padding: 20px;
+        background-color: antiquewhite;
+      }
+      .cart-item {
+        border: 1px solid #ccc;
+        margin-bottom: 15px;
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .cart-item img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+      }
+      .controls button {
+        padding: 5px 10px;
+        margin: 0 5px;
+        cursor: pointer;
+      }
+      #clearCartBtn {
+        background-color: #4caf50;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s ease;
+      }
+      #clearCartBtn:hover {
+        background-color: #45a049;
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+  <body>
+    <h2>My Cart</h2>
+    <div id="cartItems"></div>
+    <button id="clearCartBtn" onclick="clearCart()">Clear Cart</button>
+
+    <script>
+      function displayCart() {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let container = document.getElementById("cartItems");
+        container.innerHTML = "";
+
+        if (cart.length === 0) {
+          container.innerHTML = "<p>Cart is empty</p>";
+          return;
+        }
+
+        cart.forEach((item) => {
+          let div = document.createElement("div");
+          div.classList.add("cart-item");
+          div.innerHTML = `
+          <img src="${item.image}" alt="">
+          <div>
+            <h3>${item.title}</h3>
+            <p>${item.description}</p>
+          </div>
+          <div class="controls">
+            <button onclick="decreaseQuantity(${item.id})">-</button>
+            <span>${item.quantity}</span>
+            <button onclick="increaseQuantity(${item.id})">+</button>
+          </div>
+        `;
+          container.appendChild(div);
+        });
+      }
+
+      function increaseQuantity(id) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let product = cart.find((p) => p.id === id);
+        if (product) {
+          product.quantity++;
+        }
+        localStorage.setItem("cart", JSON.stringify(cart));
+        displayCart();
+      }
+
+      function decreaseQuantity(id) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let product = cart.find((p) => p.id === id);
+        if (product) {
+          product.quantity--;
+          if (product.quantity <= 0) {
+            cart = cart.filter((p) => p.id !== id);
+          }
+        }
+        localStorage.setItem("cart", JSON.stringify(cart));
+        displayCart();
+      }
+
+      function clearCart() {
+        localStorage.removeItem("cart");
+        displayCart();
+      }
+
+      displayCart();
+    </script>
+  </body>
+</html>

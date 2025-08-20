@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cart</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .item {
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .item img { width: 80px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h1>Your Cart</h1>
+  <div id="cartItems"></div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let cartItems = document.getElementById("cartItems");
+
+    if (cart.length === 0) {
+      cartItems.innerHTML = "<p>Cart is empty!</p>";
+    } else {
+      cart.forEach((p, index) => {
+        let div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `
+          <img src="${p.img}" alt="${p.name}">
+          <div>
+            <h3>${p.name}</h3>
+            <p>$${p.price}</p>
+          </div>
+          <button onclick="removeItem(${index})">Remove</button>
+        `;
+        cartItems.appendChild(div);
+      });
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      location.reload();
+    }
+  </script>
+</body>
+</html>

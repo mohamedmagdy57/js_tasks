@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slider (Task 2)</title>
+<style>
+.img{
+    width: 600px;
+    height: 500px;
+}
+</style>
+
+</head>
+<body>
+    
+</body>
+
+<script>
+    let slides = [
+        "https://imgs.search.brave.com/d3o830gBOD9iYzm9qx6SnNwQ8oRVoibCtYvKX0UejnE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMudW5zcGxhc2gu/Y29tL3Bob3RvLTE2/MTMwNDA4MDkwMjQt/YjRlZjdiYTk5YmMz/P2ZtPWpwZyZxPTYw/Jnc9MzAwMCZpeGxp/Yj1yYi00LjEuMCZp/eGlkPU0zd3hNakEz/ZkRCOE1IeHpaV0Z5/WTJoOE9IeDhhR1Zo/WkhCb2IyNWxjM3hs/Ym53d2ZId3dmSHg4/TUE9PQ",
+        "https://imgs.search.brave.com/VRyru-l0qFD1zrEe_g2auMrn-w8rLVepZAfEg6EuKHc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMjE4/MDc0NDY2OC9waG90/by9vdmVyLWVhci1i/bHVldG9vdGgtd2ly/ZWxlc3MtaGVhZHBo/b25lcy13aXRoLW5v/aXNlLWNhbmNlbGxh/dGlvbi1hbmQtZHlu/YW1pYy10cmFuc2R1/Y2VyLW9uLmpwZz9z/PTYxMng2MTImdz0w/Jms9MjAmYz1TaWx6/dklqVzZrVVJrM0tQ/THVPbW5TbWVRVjkt/cnFyVzF6bmVwS2xS/UUtZPQ",
+        "https://imgs.search.brave.com/oK3UILmIE5UnznkILP0ADLsChSuhhbpByYX2CUzldDs/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90My5m/dGNkbi5uZXQvanBn/LzA5LzA0LzA4LzQ0/LzM2MF9GXzkwNDA4/NDQyMl9pYU9nbTJW/U0JETG9tQnEzZ0ZV/d256U2lrNXQ2RnJn/dC5qcGc"
+    ];
+
+    let currentIndex = 0;
+
+    let sliderDiv = document.createElement("div");
+    document.body.appendChild(sliderDiv);
+
+    let slideImage = document.createElement("img");
+    slideImage.className = "img"
+    slideImage.src = slides[currentIndex];
+    sliderDiv.appendChild(slideImage);
+
+    let prevBtn = document.createElement("button");
+    prevBtn.textContent = "Previous";
+    document.body.appendChild(prevBtn);
+
+    let nextBtn = document.createElement("button");
+    nextBtn.textContent = "Next";
+    document.body.appendChild(nextBtn);
+
+    nextBtn.onclick = function() {
+        currentIndex++;
+        if (currentIndex >= slides.length) {
+            currentIndex = 0;
+        }
+        slideImage.src = slides[currentIndex];
+    };
+
+    prevBtn.onclick = function() {
+        currentIndex--;
+        if (currentIndex < 0) {
+            currentIndex = slides.length - 1;
+        }
+        slideImage.src = slides[currentIndex];
+    };
+</script>
+</html>

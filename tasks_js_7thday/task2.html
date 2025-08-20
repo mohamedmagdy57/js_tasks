@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task 2</title>
+</head>
+<body>
+
+<textarea id="msg" placeholder="Type your message"></textarea>
+<button id="showBtn">Show in a new window</button>
+
+<script>
+  document.getElementById("showBtn").addEventListener("click", function() {
+    let message = document.getElementById("msg").value;
+
+    let newWin = window.open("", "_blank", "width=400,height=200");
+
+    newWin.document.write("<h1 id='text'></h1>");
+    
+    let i = 0;
+    let target = newWin.document.getElementById("text");
+
+    let typing = setInterval(() => {
+      target.textContent += message[i];
+      i++;
+      if (i >= message.length) {
+        clearInterval(typing);
+        
+        setTimeout(() => {
+          newWin.close();
+        }, 2000);
+      }
+    }, 700); 
+  });
+</script>
+
+</body>
+</html>

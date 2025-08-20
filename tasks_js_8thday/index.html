@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products CRUD</title>
+  <style>
+    table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+    img { width: 50px; height: 50px; object-fit: cover; }
+    button { margin: 2px; padding: 5px 10px; cursor: pointer; }
+
+    .modal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    .modal-content {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      width: 400px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    .closeBtn {
+      position: absolute;
+      top: 10px; right: 10px;
+      background: red; color: #fff;
+      border: none; padding: 5px 10px;
+      cursor: pointer; border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h1>Products</h1>
+    <button id="addProductBtn">Add Product</button>
+    <table>
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Price</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="productsTableBody"></tbody>
+    </table>
+  </div>
+
+  <div id="modalContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
